@@ -1,0 +1,8 @@
+# Compilação (o build fica fora do repositório, mas por garantia)
+build/
+out/
+
+# Visual Studio / editores
+.vs/
+.vscode/
+CMakeUserPresets.json

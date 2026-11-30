@@ -1,0 +1,5 @@
+# Fins de linha normalizados no repositório; cada SO converte no checkout.
+* text=auto
+
+# Scripts de shell precisam de LF para rodar no Linux/WSL.
+*.sh text eol=lf
