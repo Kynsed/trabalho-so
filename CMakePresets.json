@@ -1,0 +1,80 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "windows",
+            "displayName": "Windows (Visual Studio 2026)",
+            "description": "MSVC do Visual Studio 2026: jogo, console e testes. O build fica fora do repositório e do OneDrive, em %USERPROFILE%\\build\\trabalho-so.",
+            "generator": "Visual Studio 18 2026",
+            "binaryDir": "$env{USERPROFILE}/build/trabalho-so",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "wsl-tsan",
+            "displayName": "WSL/Linux (GCC + ThreadSanitizer)",
+            "description": "Só núcleo, console e testes (sem raylib), com o ThreadSanitizer para achar condições de corrida. Build em ~/build/trabalho-so-tsan.",
+            "generator": "Unix Makefiles",
+            "binaryDir": "$env{HOME}/build/trabalho-so-tsan",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "CMAKE_CXX_FLAGS": "-fsanitize=thread -O1",
+                "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread",
+                "PAREO_INTERFACE": "OFF"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Linux"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "debug",
+            "displayName": "Debug",
+            "configurePreset": "windows",
+            "configuration": "Debug"
+        },
+        {
+            "name": "release",
+            "displayName": "Release",
+            "configurePreset": "windows",
+            "configuration": "Release"
+        },
+        {
+            "name": "wsl-tsan",
+            "displayName": "WSL/Linux (ThreadSanitizer)",
+            "configurePreset": "wsl-tsan"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "windows",
+            "displayName": "Windows (Debug)",
+            "configurePreset": "windows",
+            "configuration": "Debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "wsl-tsan",
+            "displayName": "WSL/Linux (ThreadSanitizer)",
+            "configurePreset": "wsl-tsan",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}
