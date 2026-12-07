@@ -1,0 +1,15 @@
+# Padrões de editor para o grupo todo.
+# O Visual Studio lê este arquivo sozinho; o VS Code já salva em UTF-8 por padrão.
+root = true
+
+[*]
+# UTF-8 para os acentos aparecerem certos no jogo (o MSVC compila com /utf-8).
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+# No Markdown, dois espaços no fim da linha quebram a linha.
+trim_trailing_whitespace = false
