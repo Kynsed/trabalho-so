@@ -43,3 +43,20 @@ add_library(semaforo STATIC src/semaforo.cpp src/semaforo.hpp)
 target_include_directories(semaforo PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(semaforo PUBLIC Threads::Threads)
 pareo_avisos(semaforo)
+
+# -----------------------------------------------------------------------------
+#  Classe Thread: src/thread.hpp (declaração) e src/thread.cpp (métodos).
+# -----------------------------------------------------------------------------
+add_library(thread STATIC src/thread.cpp src/thread.hpp)
+target_include_directories(thread PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(thread PUBLIC Threads::Threads)
+pareo_avisos(thread)
+
+# -----------------------------------------------------------------------------
+#  Executável principal do jogo: src/main.cpp
+# -----------------------------------------------------------------------------
+find_package(raylib REQUIRED)
+
+add_executable(jogo src/main.cpp)
+target_link_libraries(jogo PRIVATE semaforo thread raylib)
+pareo_avisos(jogo)

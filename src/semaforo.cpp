@@ -1,6 +1,8 @@
 #include "semaforo.hpp"
 
-Semaforo::Semaforo(std::string nome_do_semaforo, int valor_inicial)
+using namespace std;
+
+Semaforo::Semaforo(string nome_do_semaforo, int valor_inicial)
     : semaforo_(valor_inicial),
       nome_(nome_do_semaforo),
       valor_(valor_inicial),
@@ -26,7 +28,7 @@ bool Semaforo::tentarP() {
     return false;
 }
 
-const std::string& Semaforo::nome() const { return nome_; }
+const string& Semaforo::nome() const { return nome_; }
 
 int Semaforo::valor() const { return valor_.load(); }
 

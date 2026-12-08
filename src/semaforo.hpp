@@ -3,12 +3,14 @@
 #include <semaphore>
 #include <string>
 
+using namespace std;
+
 class Semaforo {
 public:
 
     static constexpr int MAX = 64;
 
-    Semaforo(std::string nome_do_semaforo, int valor_inicial);
+    Semaforo(string nome_do_semaforo, int valor_inicial);
 
     Semaforo(const Semaforo&) = delete;
     Semaforo& operator=(const Semaforo&) = delete;
@@ -17,14 +19,14 @@ public:
     void V(int n = 1);
     bool tentarP();
 
-    const std::string& nome() const;
+    const string& nome() const;
     int valor() const;
     int esperando() const;
 
 private:
 
-    std::counting_semaphore<MAX> semaforo_;
-    std::string nome_;
-    std::atomic<int> valor_;
-    std::atomic<int> esperando_;
+    counting_semaphore<MAX> semaforo_;
+    string nome_;
+    atomic<int> valor_;
+    atomic<int> esperando_;
 };
